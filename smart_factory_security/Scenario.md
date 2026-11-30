@@ -19,4 +19,4 @@ Previously, AegisPrecision grew organically without strict boundaries:
 
 **Your scenario:** sets up AegisPrecision right as you step in to replace that risky setup with a structured, layered security design and test it against a realistic attack.
 
-[Check out My solution](./smart_factory_security/README.md)
+[Check out My solution](./README.md)
