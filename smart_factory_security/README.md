@@ -11,3 +11,42 @@ They do not have fixed rules for access controls, have no separation between dif
 
 ## What I am Building?
 I will rebuild the architecture of AegisPrecision according to their environments using the industry standards and compliances taught in Fortinet NSE 1 certification. I will implement encryptions, authentications, and other methods where needed to make AegisPrecision environments safer from cybersecurity threats. I will create a report and map the whole picture using diagrams to explain the architecture and methods used in this. 
+
+## Zones in the Infrastructure
+### Corporate Headquarters 
+This zone consist of offices for the departments (HR, sales, procurement, IT, etc.) within the organisation. This zone provides the space for employees to work while coordinating with each other’s department efficiently. 
+
+All the departments are in the specified small area so they are connected with physical and virtual LAN for fast and quick connectivity and communication between their systems. Employees use personal and company laptops both and they use Wi-Fi for connection.
+
+Only authorised personals within the departments are authorised to use their systems and other technologies but, as authentication and authorisation policies are not that much strong then anyone could access them with good level of understanding and knowledge of company and technologies.
+
+### Demilitarised Zone
+This zone will be used to separate each department from external networks like a secure perimeter architecture with network segmentation. All the connection internal to external and vice versa will go through this zone and this will be implemented in every other zone like Corporate headquarters, cloud, and smart factory floor.
+
+Devices like Bastion devices, firewalls, and other security related devices and tools will be used in this zone to protect the internal network from external threats.
+
+These devices are managed by security teams like SOC analysts, network security engineers, etc.
+
+### Cloud Workspace
+This is a cloud workspace area which is a PaaS (Platform as a Service) service where the organisation has hosted their productivity softwares and other management tools for better availability, fault tolerance and cost efficiency.
+
+They are allowed to be accessed by staff and remote engineers.
+
+### Smart Factory Floor (Operational Technology)
+It is a combination of hardware and software in industrial site which is used to monitor and manage physical devices, industrial machines, and infrastructure. This zone needs to be in 0 down time and needs outmost security to prevent any personal or organisation safety risks.
+
+Use PLCs and SCADA systems To control the machinery effectively and efficiently. These systems keep the assembly line automated to reduce manpower and faults with fast delivery of products. 
+
+A set of OT security, manager, and other factory workers keep monitoring the process for any unusual behaviour and changes in process.
+
+## Traffic Rule Table
+
+- Corporate Headquarters = CH
+- Demilitarised Zone = Main Zone name + DMZ 
+- Cloud Workspace = Cloud
+- Smart Factory Floor = OT
+
+| From Zone | To Zone | Gatekeeper Device | Allow or Block + Why |
+| :---: | :---: | :---: | :---: |
+| CH | CH DMZ | NGFW + DLP | Allow to only specific defined sites with everything explicit and block the connection if Data leak found. **Why:** To enforce staff to accessing only specific kinds of things and sending connections to related areas and prevent the data leak |
+| CH DMZ | Cloud DMZ | Cloud Based WAF + 
