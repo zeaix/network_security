@@ -49,4 +49,9 @@ A set of OT security, manager, and other factory workers keep monitoring the pro
 | From Zone | To Zone | Gatekeeper Device | Allow or Block + Why |
 | :---: | :---: | :---: | :---: |
 | CH | CH DMZ | NGFW + DLP | Allow to only specific defined sites with everything explicit and block the connection if Data leak found. **Why:** To enforce staff to accessing only specific kinds of things and sending connections to related areas and prevent the data leak |
-| CH DMZ | Cloud DMZ | Cloud Based WAF + 
+| CH DMZ | Cloud DMZ | Cloud Based WAF + CBSB(Cross Border Security Broker) + Cloud Native Firewall | Properly implementing authentication along with authorisations in it with active filtering of all the traffic through cloud based firewall which also helps in creating separate network of protected and public network |
+| CH DMZ | CH | Jump Box | keep track of all the logs sent from DMZ to CH and vice versa with low authority and high network performance |
+| Cloud DMZ | CH DMZ | NGFW + WAF | Filter out the unexpected data, see the validation of the connection |
+| Cloud | Cloud DMZ | CLoud Based WAF + Cloud Native Firewall + DLP | Prevent data leak and other filters along with enforcement list by content filtering. |
+| Cloud DMZ | Cloud | Jump Box | Keep track of all the logs sent from DMZ to Cloud and vice versa |
+| OT | Cloud DMZ | Bastion Device + Cloud Based WAF + Cloud Native Firewall + CBSB + Reverse Proxy + 
