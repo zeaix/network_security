@@ -54,4 +54,7 @@ A set of OT security, manager, and other factory workers keep monitoring the pro
 | Cloud DMZ | CH DMZ | NGFW + WAF | Filter out the unexpected data, see the validation of the connection |
 | Cloud | Cloud DMZ | CLoud Based WAF + Cloud Native Firewall + DLP | Prevent data leak and other filters along with enforcement list by content filtering. |
 | Cloud DMZ | Cloud | Jump Box | Keep track of all the logs sent from DMZ to Cloud and vice versa |
-| OT | Cloud DMZ | Bastion Device + Cloud Based WAF + Cloud Native Firewall + CBSB + Reverse Proxy + 
+| OT DMZ | Cloud DMZ | Bastion Device + Cloud Based WAF + Cloud Native Firewall + CBSB + Reverse Proxy | allow connecting to the internal server and departments through proper authentication and authorisation with proper blocking of suspicious behaviours and malicious requests |
+| Cloud DMZ | OT DMZ | NGFW + WAF | Filter out the unexpected data and stops the malicious requests and files |
+| OT | OT DMZ | Jump Box + NGFW + DLP | Logs the data transfer happened with proper validation through firewall and a security guard to check for data leak |
+| OT DMZ | OT | Jump Box + Proxy + FireWall | Each and every department consist their own firewall according to their needs along with forward proxy which will enforce some rules and jump box for logging and connecting with dmz |
