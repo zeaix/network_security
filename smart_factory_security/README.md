@@ -49,12 +49,24 @@ A set of OT security, manager, and other factory workers keep monitoring the pro
 | From Zone | To Zone | Gatekeeper Device | Allow or Block + Why |
 | :---: | :---: | :---: | :---: |
 | CH | CH DMZ | NGFW + DLP | Allow to only specific defined sites with everything explicit and block the connection if Data leak found. **Why:** To enforce staff to accessing only specific kinds of things and sending connections to related areas and prevent the data leak |
-| CH DMZ | Cloud DMZ | Cloud Based WAF + CBSB(Cross Border Security Broker) + Cloud Native Firewall | Properly implementing authentication along with authorisations in it with active filtering of all the traffic through cloud based firewall which also helps in creating separate network of protected and public network |
+| CH DMZ | Cloud DMZ | Cloud Based WAF + CASB(Cloud Access Security Broker) + Cloud Native Firewall | Properly implementing authentication along with authorisations in it with active filtering of all the traffic through cloud based firewall which also helps in creating separate network of protected and public network |
 | CH DMZ | CH | Jump Box | keep track of all the logs sent from DMZ to CH and vice versa with low authority and high network performance |
-| Cloud DMZ | CH DMZ | NGFW + WAF | Filter out the unexpected data, see the validation of the connection |
+| CH DMZ | OT DMZ | NGFW + WAF | allow authorised connections from trusted sources while implementing zero trust policies |
+| CH DMZ | Public | DLP + NGFW + WAF | allow only limited and authorised amount of information to leave by implementing network enforcement, content filtering, and data leak prevention |
 | Cloud | Cloud DMZ | CLoud Based WAF + Cloud Native Firewall + DLP | Prevent data leak and other filters along with enforcement list by content filtering. |
+| Cloud DMZ | CH DMZ | NGFW + WAF | Filter out the unexpected data, see the validation of the connection |
 | Cloud DMZ | Cloud | Jump Box | Keep track of all the logs sent from DMZ to Cloud and vice versa |
-| OT DMZ | Cloud DMZ | Bastion Device + Cloud Based WAF + Cloud Native Firewall + CBSB + Reverse Proxy | allow connecting to the internal server and departments through proper authentication and authorisation with proper blocking of suspicious behaviours and malicious requests |
 | Cloud DMZ | OT DMZ | NGFW + WAF | Filter out the unexpected data and stops the malicious requests and files |
-| OT | OT DMZ | Jump Box + NGFW + DLP | Logs the data transfer happened with proper validation through firewall and a security guard to check for data leak |
+| Cloud DMZ | Public | DLP + CFW + WAF | Allow the content filtering along with valid requests |
+| OT | OT DMZ | NGFW + DLP | Logs the data transfer happened with proper validation through firewall and a security guard to check for data leak |
+| OT DMZ | Cloud DMZ | Bastion Device + Cloud Based WAF + Cloud Native Firewall + CBSB + Reverse Proxy | allow connecting to the internal server and departments through proper authentication and authorisation with proper blocking of suspicious behaviours and malicious requests |
 | OT DMZ | OT | Jump Box + Proxy + FireWall | Each and every department consist their own firewall according to their needs along with forward proxy which will enforce some rules and jump box for logging and connecting with dmz |
+| OT DMZ | CH DMZ | NGFW + WAF + Bastion device | blocks unauthorised and suspicious connections |
+| OT DMZ | Public | DLP + NGFW + WAF | Allow request to outside after proper content filtering and network enforcement |
+| Public | CH DMZ | Bastion Device + NGFW + WAF + NAC | authenticate, authorise, and properly verify before taking any network in |
+| Public | Cloud DMZ | Reverse Proxy + CFW + WAF + CASB | all proper load distribution and only allow the normal traffic otherwise dropped |
+| Public | OT DMZ | NGFW + WAF + NAC | Block every connection coming from outside except remote authorised individuals |
+
+- **Internal Department Separation:** Inside the organisations department are divided using logical and physical network segmentation like HR, Sales, IT, and other departments consist different network connected by Jump box between them along with logical segmentation using VLAN to create more isolated networks between certain areas and for any other purposes.
+- **Checking Unknown & Personal Devices:** Using IEEE 802.1x standard authentication and authorisation in every zone and department of the organisation to keep zero trust architecture. And using NAC and Isolated networks before adding any new endpoints or devices to network and managing them.
+- **Safe Access to Factory Floor:** Using Bastion Device and other firewall access controls we could prevent unauthorised access in this area.
