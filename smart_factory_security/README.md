@@ -70,3 +70,11 @@ A set of OT security, manager, and other factory workers keep monitoring the pro
 - **Internal Department Separation:** Inside the organisations department are divided using logical and physical network segmentation like HR, Sales, IT, and other departments consist different network connected by Jump box between them along with logical segmentation using VLAN to create more isolated networks between certain areas and for any other purposes.
 - **Checking Unknown & Personal Devices:** Using IEEE 802.1x standard authentication and authorisation in every zone and department of the organisation to keep zero trust architecture. And using NAC and Isolated networks before adding any new endpoints or devices to network and managing them.
 - **Safe Access to Factory Floor:** Using Bastion Device and other firewall access controls we could prevent unauthorised access in this area.
+
+## Attack vs. Defence Walkthrough
+
+**Cyber Kill chain Framework for an attacker trying to get unauthorised access inside the office system and shut down the factory**
+
+Step 1 - Reconnaissance: Attacker will go through every publicly find information about AegisPrecision software, people, and other stuff. He will gather it from public information and the information provided by the company and its employees. This will only be Indirect Reconnaissance which is done without making direct contact with the target. Attacker will determine which attack he needs to go with to get the highest chances for success. After getting that security of this company is lousy, he could also try for direct reconnaissance the measure the softwares versions and types along with open ports and which path will be good for attack.
+
+Step 2 - Weaponisation: 
